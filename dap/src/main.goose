@@ -36,7 +36,7 @@
 
 import std;
 import os;
-import gslib from "SorinS/gslib@v0.9.4";
+import gslib from "SorinS/gslib@v0.9.5";
 import gslib.sys;
 import gslib.sys.unix;
 import .framing;
