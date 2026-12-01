@@ -36,7 +36,8 @@
 
 import std;
 import os;
-import gslib from "SorinS/gslib@v0.9.5";
+import gslib from "SorinS/gslib@v0.9.8";
+import crypto from "SorinS/goose-crypto@v0.9.8";  // gslib needs it
 import gslib.sys;
 import gslib.sys.unix;
 import .framing;
