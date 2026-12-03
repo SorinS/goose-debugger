@@ -23,10 +23,27 @@
 #   scripts/make_snapshot.sh [goose-worktree]     (default ~/Dev/Goose/goose-dbg1)
 #
 # The worktree must be clean: VERSION names its commit. macOS
-# and Linux; Windows builds are made by hand for now.
+# and Linux; Windows builds are made by hand for now. On macOS the
+# binaries are signed with SIGN_ID (default SorinS_Signing).
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")/.." && pwd)
+# macOS: sign every Mach-O under $1 with SIGN_ID (default SorinS_Signing,
+# the self-signed identity in the login keychain). codesign is called by
+# name, as find-identity -p codesigning can omit self-signed identities. A
+# failure stops the snapshot, so none ships unsigned. Elsewhere, nothing.
+sign_macho() {
+    [ "$(uname -s)" = Darwin ] || return 0
+    local id=${SIGN_ID:-SorinS_Signing} f
+    while IFS= read -r f; do
+        if file -b "$f" | grep -q '^Mach-O'; then
+            codesign -s "$id" -f "$f"
+            codesign --verify --strict "$f"
+            echo "signed ${f#"$here/"} ($id)"
+        fi
+    done < <(find "$1" -type f)
+}
+
 src=$(cd "${1:-$HOME/Dev/Goose/goose-dbg1}" && pwd)
 
 cd "$src"
@@ -74,6 +91,7 @@ if ! OUT="$out" "$here/dap/scripts/build.sh" "$out/bin/goose-debug" > "$build/go
     echo "make_snapshot: goose-dap's build failed (all of it in $build/goose-dap.log)" >&2
     exit 1
 fi
+sign_macho "$out/bin"
 mkdir -p "$out/gdb"
 cp "$here/lldb/README.md" "$out/lldb/"
 cp "$here"/gdb/{goose_gdb.py,README.md} "$out/gdb/"
