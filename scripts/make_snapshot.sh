@@ -91,6 +91,11 @@ if ! OUT="$out" "$here/dap/scripts/build.sh" "$out/bin/goose-debug" > "$build/go
     echo "make_snapshot: goose-dap's build failed (all of it in $build/goose-dap.log)" >&2
     exit 1
 fi
+# Linux: drop the debug sections, which GCC's static libstdc++ brings along,
+# and keep the symbols.
+if [ "$(uname -s)" = Linux ] && command -v strip > /dev/null 2>&1; then
+    strip --strip-debug "$out/bin/goose-debug" "$out/bin/goose-dap"
+fi
 sign_macho "$out/bin"
 mkdir -p "$out/gdb"
 cp "$here/lldb/README.md" "$out/lldb/"
