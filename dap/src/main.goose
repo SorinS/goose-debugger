@@ -51,7 +51,7 @@ import .variables;
 import .evaluate;
 import .events;
 
-let VERSION = "goose-dap 0.4.0";
+let VERSION = "goose-dap 0.5.0";
 
 let USAGE = """
     usage: goose-dap [-h] [--lldb-dap LLDB_DAP] [--log LOG] [--version]
