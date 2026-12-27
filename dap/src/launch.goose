@@ -5,8 +5,8 @@
 import std;
 import os;
 import json;
-import gslib.sys;
-import gslib.sys.process;
+import sys;
+import sys.process;
 import .framing;
 import .jsonw;
 import .names;

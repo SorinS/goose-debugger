@@ -121,7 +121,7 @@ goose-dap in a snapshot loads `../lldb/goose_lldb.py` and builds with
 and Windows), found as goose-dap always finds it; goose_lldb.py runs in
 lldb's own Python (on Windows, LLVM's lldb wants a Python installed for
 that, and without one values show as their C). Building the snapshot
-fetches gslib for goose-dap the first time.
+fetches goose-sys for goose-dap the first time.
 
 goose finds `stdlib/` above its executable and `tcclib/` beside it before
 the paths baked in when it was built, so the snapshot needs no `--stdlib`

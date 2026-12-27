@@ -8,8 +8,8 @@
 
 import std;
 import os;
-import gslib.sys;
-import gslib.sys.unix;
+import sys;
+import sys.unix;
 
 let SRC_CLIENT:    i32 = 0;   // the editor, on our stdin
 let SRC_CHILD:     i32 = 1;   // lldb-dap's stdout

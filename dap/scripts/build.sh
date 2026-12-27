@@ -13,7 +13,7 @@
 # bin/goose-debug, else goose-debug or goose on PATH (building the adapter
 # needs no -g; what it debugs does). OUT is the directory to build into
 # (default dap/build/); scripts/make_snapshot.sh points it at a snapshot.
-# gslib is fetched on the first build.
+# goose-sys is fetched on the first build.
 set -eu
 
 DAP=$(cd "$(dirname "$0")/.." && pwd)

@@ -5,7 +5,7 @@
 
 import std;
 import json;
-import gslib.sys.process;
+import sys.process;
 import .jsonw;
 import .names;
 import .store;

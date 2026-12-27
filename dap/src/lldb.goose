@@ -18,7 +18,7 @@
 import std;
 import os;
 import json;
-import gslib.sys;
+import sys;
 import .jsonw;
 import .names;
 import .store;

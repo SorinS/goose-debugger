@@ -65,9 +65,9 @@ The compiler is the first argument, else `$GOOSE`, else this repo's
 `bin/goose-debug`, else `goose-debug` or `goose` on `PATH`; building the
 adapter needs no `-g`. The program uses threads, so it is built with
 `goose build` (the TinyCC JIT cannot run it). It needs goose v2026.7 or
-later, whose std `regex` has `\b` and the anchors. It uses gslib 1.0.0
-(`sys`, `sys.process`, `sys.unix`) with the goose-crypto 1.0.0 that gslib
-requires, both fetched on the first build, and std, and has no C of its own. The result has a snapshot's layout, so it
+later, whose std `regex` has `\b` and the anchors. It uses goose-sys 1.0.0
+(`sys`, `sys.process`, `sys.unix`), fetched on the first build, and std,
+and has no C of its own. The result has a snapshot's layout, so it
 runs with no environment variable set:
 
 ```
