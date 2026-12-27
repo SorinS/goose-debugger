@@ -8,6 +8,15 @@ compiler. The reasoning and the plan are in
 Nothing here changes goose.git. What the compiler needs is kept as draft
 patches for its author, against the goose.git commit each one names.
 
+## Which goose
+
+- Programs to debug are built with goose v2026.5 or later, the first
+  release with `-g`. `goose run -g`'s backtraces need v2026.6.
+- goose-dap is built with goose v2026.7 or later, whose std `regex` has the
+  anchors and `\b` its patterns use. An older goose compiles it, but it
+  stops at startup, where the patterns are compiled.
+- The release packages bring their own goose: v2026.7, as `bin/goose-debug`.
+
 ## Layout
 
 - `patches/`: draft compiler patches, made with `git format-patch`, in the
