@@ -2,11 +2,12 @@
 // field or function (x_g, it_g_2, bump_g_1), Goose type text from the
 // debug map (Pair<i64>&, PNode&<u32 in pool>?, u8[][>..]), the tokens of a
 // watch expression, and lldb-dap's value text cleaned for a Goose value.
-// The Python adapter's regular expressions are gslib's regex patterns here,
-// each compiled once, as a global.
+// The Python adapter's regular expressions are std's regex patterns here,
+// each compiled once, as a global. They use `\b` and the anchors, which std's
+// regex has from goose v2026.7.
 
 import std;
-import gslib.regex;
+import regex;
 
 // A Goose local, field or function as C spells it: x_g, it_g_2, bump_g_1.
 // The lazy (.+?) makes the Goose name end at the first _g that has only
