@@ -134,12 +134,12 @@ not know). The script checks the result before printing its path: a JIT
 run, a `-g` build, the `#line` directives of that build naming the
 snapshot's own `std.goose`, and, where there is an `lldb-dap`, goose-dap's
 tests (`dap/test/run.py`) through the snapshot's own adapter and compiler,
-and packs `dist/<name>.tar.gz`. On Linux, build with clang and libc++
-linked in so the binary needs only glibc:
+and packs `dist/<name>.tar.gz`. On Linux, build with GCC 14 and its
+libstdc++ linked in, so that the binary needs only glibc and libgcc_s
+(goose v2026.7 uses `std::jthread`, which clang 17's libc++ lacks):
 
 ```sh
-CC=clang-17 CXX=clang++-17 CXXFLAGS=-stdlib=libc++ \
-LDFLAGS="-pthread -stdlib=libc++ -static-libstdc++" scripts/make_snapshot.sh
+CC=gcc-14 CXX=g++-14 LDFLAGS="-pthread -static-libstdc++" scripts/make_snapshot.sh
 ```
 
 Windows (MSVC) is staged by hand for now, in the same layout but with
